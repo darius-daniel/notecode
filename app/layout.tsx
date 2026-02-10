@@ -1,20 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Outfit } from "next/font/google";
 import "./globals.css";
 import React from "react";
+import Image from "next/image";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const outfit = Outfit({ variable: "--font-outfit", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "NoteCode | Create & Share Your Code Easily",
+  title: "Coding Sharing | devChallenges.io",
   description: "Note Sharing App",
 };
 
@@ -26,9 +19,29 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${outfit.className} antialiased flex flex-col items-center font-medium max-sm:px-2.5 py-8 gap-4`}
       >
+        <header>
+          <Image
+            src="/assets/images/logo.svg"
+            alt="NoteCode Logo"
+            width={111}
+            height={20}
+          />
+        </header>
+        <h1 className="text-center text-heading-lg">
+          <span className="text-heading-sm">Create & share</span> <br /> your
+          code easily
+        </h1>
         {children}
+        <div className="author-info">
+          Coded by <a href="https://darius-daniel.vercel.app">Darius Daniel</a>{" "}
+          | Challenge by
+          <a href="https://www.devchallenges.io?ref=challenge" target="_blank">
+            devChallenges.io
+          </a>
+          .
+        </div>
       </body>
     </html>
   );
