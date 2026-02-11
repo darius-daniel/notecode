@@ -5,6 +5,7 @@ import Select from "@/components/dropdown/Select";
 import htmlSnippet from "@/lib/htmlSnippet";
 import { SupportedLanguage } from "@/lib/supportedLanguages";
 import Editor, { Theme } from "@monaco-editor/react";
+import Image from "next/image";
 import { useState } from "react";
 
 export default function Home() {
@@ -23,14 +24,18 @@ export default function Home() {
   ];
   const langOptions: { textContent: SupportedLanguage; value: string }[] = [];
   supportedLanguages.map((lang: SupportedLanguage) =>
-    langOptions.push({ textContent: lang, value: lang.toLowerCase() }),
+    langOptions.push({ textContent: lang, value: lang.toLowerCase() })
   );
 
   return (
-    <>
+    <main
+      className={`${
+        editorTheme === "light" ? "bg-white" : "bg-black"
+      } max-w-[872px] shadow-xl rounded-xl w-full lg:mx-auto p-2 sm:p-4 flex flex-col gap-4`}
+    >
       <Editor
-        className="max-w-[872px] h-full rounded-full mx-auto px-2.5 w-full"
-        defaultLanguage={editorLang}
+        className="w-full"
+        defaultLanguage={editorLang.toUpperCase()}
         height="60vh"
         theme={editorTheme}
         options={{
@@ -41,15 +46,25 @@ export default function Home() {
         defaultValue={htmlSnippet}
       />
 
-      <section className="max-w-[872px] m-auto px-2.5 w-full">
-        <div className="flex gap-4">
-          <Select label={editorLang}>
+      <section className="w-full mx-auto flex items-center justify-between">
+        <div className="flex gap-4 items-center">
+          <Select
+            label={
+              supportedLanguages.find(
+                (lang) => lang.toLowerCase() === editorLang
+              ) || ""
+            }
+          >
             {langOptions?.map((opt, idx) => (
               <Option
                 textContent={opt.textContent}
                 value={opt.value}
                 key={idx}
-                onClick={() => setEditorLang(opt.value as SupportedLanguage)}
+                onClick={() =>
+                  setEditorLang(
+                    opt.textContent.toLowerCase() as SupportedLanguage
+                  )
+                }
               />
             ))}
           </Select>
@@ -64,7 +79,17 @@ export default function Home() {
             ))}
           </Select>
         </div>
+
+        <button className="flex items-center gap-2 py-2 px-4 text-btn-md font-bold rounded-full text-white bg-blue hover:bg-blue/80 focus:bg-blue/80 transition-all duration-300">
+          <Image
+            src="/assets/images/share.svg"
+            width={16}
+            height={16}
+            alt="Share icon"
+          />
+          Share
+        </button>
       </section>
-    </>
+    </main>
   );
 }
