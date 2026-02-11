@@ -25,7 +25,7 @@ export default function Select({ label, children }: SelectProps) {
     <div ref={selectRef} className="w-fit relative" role="menu">
       <button
         onClick={() => setIsOpen((prev) => !prev)}
-        className="rounded-full w-fit text-btn-sm text-black bg-gray-100 py-2 px-4 hover:bg-gray-200 hover:text-white transition-all duration-300 flex gap-2"
+        className="rounded-full w-fit text-btn-sm text-black bg-gray-100 py-2 px-4 hover:bg-gray-200 hover:text-white transition-all duration-300 flex gap-2 items-center"
         onKeyDown={(e) => {
           if (e.key === "ESC") setIsOpen(false);
           else if (["ArrowDown", "Enter"].includes(e.key)) setIsOpen(true);

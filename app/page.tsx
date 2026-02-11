@@ -9,23 +9,28 @@ import Image from "next/image";
 import { useState } from "react";
 
 export default function Home() {
-  const [editorLang, setEditorLang] = useState<SupportedLanguage>("HTML");
-  const [editorTheme, setEditorTheme] = useState<Theme>("light");
-
   const themes: Theme[] = ["light", "vs-dark"];
   const supportedLanguages: SupportedLanguage[] = [
+    "HTML",
     "TypeScript",
     "JavaScript",
     "CSS",
     "LESS",
     "SCSS",
     "JSON",
-    "HTML",
   ];
+
+  const [editorLang, setEditorLang] = useState<SupportedLanguage>(
+    supportedLanguages[0]
+  );
+  const [editorTheme, setEditorTheme] = useState<Theme>(themes[0]);
+
   const langOptions: { textContent: SupportedLanguage; value: string }[] = [];
   supportedLanguages.map((lang: SupportedLanguage) =>
     langOptions.push({ textContent: lang, value: lang.toLowerCase() })
   );
+
+  const handleSave = () => {};
 
   return (
     <main
@@ -35,7 +40,7 @@ export default function Home() {
     >
       <Editor
         className="w-full"
-        defaultLanguage={editorLang.toUpperCase()}
+        defaultLanguage={editorLang.toLowerCase()}
         height="60vh"
         theme={editorTheme}
         options={{
@@ -52,7 +57,7 @@ export default function Home() {
             label={
               supportedLanguages.find(
                 (lang) => lang.toLowerCase() === editorLang
-              ) || ""
+              ) || "HTML"
             }
           >
             {langOptions?.map((opt, idx) => (
@@ -80,7 +85,10 @@ export default function Home() {
           </Select>
         </div>
 
-        <button className="flex items-center gap-2 py-2 px-4 text-btn-md font-bold rounded-full text-white bg-blue hover:bg-blue/80 focus:bg-blue/80 transition-all duration-300">
+        <button
+          onClick={() => handleSave()}
+          className="flex items-center gap-2 py-2 px-4 text-btn-md font-bold rounded-full text-white bg-blue hover:bg-blue/80 focus:bg-blue/80 transition-all duration-300"
+        >
           <Image
             src="/assets/images/share.svg"
             width={16}
