@@ -1,9 +1,5 @@
 @import "tailwindcss";
 
-body {
-  height: 100vh;
-}
-
 .author-info {
   font-size: 14px;
   text-align: center;
@@ -31,4 +27,15 @@ body {
 }
 
 body {
+  background:
+    url(/assets/images/hero-bg.svg) no-repeat,
+    linear-gradient(
+      to bottom right,
+      rgba(183, 135, 245, 1),
+      rgba(116, 62, 228, 1)
+    );
+  background-size: cover, auto;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
 }

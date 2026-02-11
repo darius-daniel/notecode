@@ -19,7 +19,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${outfit.className} antialiased flex flex-col items-center font-medium max-sm:px-2.5 py-8 gap-4`}
+        className={`h-screen w-screen overflow-x-clip ${outfit.className} antialiased flex flex-col items-center font-medium pt-8 pb-20 gap-4`}
       >
         <header>
           <Image
