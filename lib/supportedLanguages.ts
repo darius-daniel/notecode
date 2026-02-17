@@ -6,3 +6,13 @@ export type SupportedLanguage =
   | "SCSS"
   | "JSON"
   | "HTML";
+
+export const supportedLanguages: SupportedLanguage[] = [
+  "HTML",
+  "TypeScript",
+  "JavaScript",
+  "CSS",
+  "LESS",
+  "SCSS",
+  "JSON",
+];
