@@ -3,6 +3,7 @@ import { Outfit } from "next/font/google";
 import "./globals.css";
 import React from "react";
 import Image from "next/image";
+import { Toaster } from "react-hot-toast";
 
 const outfit = Outfit({ variable: "--font-outfit", subsets: ["latin"] });
 
@@ -42,6 +43,7 @@ export default function RootLayout({
           </a>
           .
         </div>
+        <Toaster position="bottom-center" />
       </body>
     </html>
   );

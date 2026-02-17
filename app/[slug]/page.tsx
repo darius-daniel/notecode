@@ -13,10 +13,14 @@ import { useEffect, useState } from "react";
 import { CodeSnippet } from "@/lib/generated/prisma/client";
 import React from "react";
 import { LOCAL_STORAGE_KEY, SESSION_KEY } from "@/lib/constants";
-
+import { toast } from "react-hot-toast";
 interface Props {
   params: Promise<{ slug: string }>;
 }
+
+const notifyCopied = () => {
+  toast.success("Copied to clipboard");
+};
 
 type NodeCodeStore = { themes: Array<Theme>; theme: Theme };
 
@@ -143,7 +147,11 @@ export default function Page({ params }: Props) {
         defaultValue={htmlSnippet}
         value={sessionStorage.snippet}
         onChange={(value) =>
-          updateSession({ ...sessionStorage, snippet: value || "" })
+          updateSession({
+            ...sessionStorage,
+            snippet: value || "",
+            snippetID: "",
+          })
         }
       />
 
@@ -190,19 +198,27 @@ export default function Page({ params }: Props) {
 
         <div className="flex items-center gap-4">
           {sessionStorage.snippetID && (
-            <span className="text-gray-200 font-medium text-btn-sm w-fit flex items-center gap-2">
+            <button
+              onClick={() => {
+                navigator.clipboard.writeText(
+                  `https://notecode.dev/${sessionStorage.snippetID}`,
+                );
+                notifyCopied();
+              }}
+              className="text-gray-200 font-medium text-btn-sm w-fit flex items-center gap-2 p-2 hover:border hover:cursor-pointer hover:bg-gray-100 rounded-xl transition-all duration-300"
+            >
               <Image
-                src="assets/images/link.svg"
+                src="/assets/images/link.svg"
                 width={24}
                 height={24}
                 alt="Link icon"
               />
               .../{sessionStorage.snippetID}
-            </span>
+            </button>
           )}
 
           <button
-            disabled={sessionStorage.snippetID !== undefined}
+            disabled={sessionStorage.snippetID.length > 0}
             onClick={async () => {}}
             className="flex items-center gap-2 py-2 px-4 text-btn-md font-bold rounded-full text-white bg-blue disabled:bg-gray-200 hover:bg-blue/80 focus:bg-blue/80 transition-all duration-300"
           >
